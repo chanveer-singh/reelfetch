@@ -477,6 +477,14 @@ async function loadLibrary() {
     state.jobs = data.jobs || [];
     renderLibrary(state.jobs);
     syncEmptyState();
+    if (state.jobs.length) {
+      if (!state.current || !isActive(state.current)) {
+        renderJob(state.jobs[0]);
+        setBusy(false);
+      }
+    } else if (!state.current) {
+      clearJob();
+    }
   } catch (_err) {
     /* ignore transient errors */
   }
