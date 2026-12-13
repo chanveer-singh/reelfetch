@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef1f6" />
+  <title>ReelFetch</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="statusbar">
+      <span class="sb-time" id="sbTime">9:41</span>
+      <div class="island" aria-hidden="true"></div>
+      <div class="sb-icons" aria-hidden="true">
+        <svg viewBox="0 0 18 12" width="18" height="12" fill="currentColor"><rect x="0" y="9" width="3" height="3" rx="1"/><rect x="5" y="6.5" width="3" height="5.5" rx="1"/><rect x="10" y="4" width="3" height="8" rx="1"/><rect x="15" y="1.5" width="3" height="10.5" rx="1"/></svg>
+        <svg viewBox="0 0 16 12" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.5C3.5 2.5 6 2 8 2s4.5.5 7 2.5"/><path d="M3.5 7C5.5 5.5 7 5 8 5s2.5.5 4.5 2"/><path d="M6 9.5h2"/><circle cx="8" cy="10.2" r="1" fill="currentColor" stroke="none"/></svg>
+        <svg viewBox="0 0 25 12" width="25" height="12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c1-.3 1-2.7 0-4z" fill="currentColor" opacity=".45"/></svg>
+      </div>
+    </div>
+
+    <header class="nav">
+      <div>
+        <p class="eyebrow">YouTube downloader</p>
+        <h1 class="large-title">ReelFetch</h1>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h0a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h0a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main id="main">
+      <section id="view-download" class="view">
+        <div class="stack">
+          <div class="card paste-card">
+            <div class="field">
+              <svg class="field-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7"/></svg>
+              <input id="urlInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a YouTube link" />
+              <button id="clearBtn" class="clear-btn hidden" aria-label="Clear link">×</button>
+            </div>
+
+            <div class="segmented" id="formatSeg" role="tablist" aria-label="Output format">
+              <button type="button" data-format="mp4" class="active" role="tab">Video <span class="seg-ext">MP4</span></button>
+              <button type="button" data-format="mp3" role="tab">Audio <span class="seg-ext">MP3</span></button>
+              <button type="button" data-format="both" role="tab">Both</button>
+            </div>
+
+            <div class="quality-row">
+              <span class="row-label">Quality</span>
+              <div class="chips" id="qualityChips"></div>
+            </div>
+
+            <button class="primary-btn" id="downloadBtn">
+              <span id="btnLabel">Download</span>
+              <span class="btn-icon" aria-hidden="true">↓</span>
+            </button>
+            <p class="fineprint">Stays on this device · nothing uploaded</p>
+          </div>
+
+          <section id="jobCard" class="card job-card hidden" aria-live="polite">
+            <div class="job-top">
+              <div class="thumb thumb-lg">
+                <img id="jobThumb" alt="" />
+                <div class="thumb-fallback" id="jobThumbFallback">▶</div>
+              </div>
+              <div class="job-headtext">
+                <div class="job-kicker" id="jobKicker">Preparing</div>
+                <div class="job-title" id="jobTitle">Finding video…</div>
+                <div class="job-sub" id="jobSub">—</div>
+              </div>
+              <button class="icon-btn small" id="jobCancel" aria-label="Cancel download">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress"><div class="progress-fill" id="jobBar"></div></div>
+              <div class="progress-meta">
+                <span id="jobPct">0%</span>
+                <span id="jobSpeed"></span>
+                <span id="jobEta"></span>
+              </div>
+            </div>
+
+            <div id="jobFiles" class="job-files hidden"></div>
+            <div id="jobError" class="error-box hidden"></div>
+
+            <div class="job-actions">
+              <button class="btn primary small hidden" id="jobRetry">Try again</button>
+              <button class="btn ghost small hidden" id="jobDismiss">Dismiss</button>
+            </div>
+          </section>
+
+          <div id="emptyState" class="empty-state">
+            <div class="empty-orb">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            </div>
+            <h2>Nothing here yet</h2>
+            <p>Paste a YouTube link above and choose Video, Audio, or Both. Your downloads will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-library" class="view hidden">
+        <div class="section-head">
+          <h2>Library</h2>
+          <span class="pill" id="libCount">0</span>
+        </div>
+        <div id="libList" class="lib-list"></div>
+        <div id="libEmpty" class="empty-state small">
+          <div class="empty-orb small">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 10 18l10-10"/><path d="M5 12V5h7"/></svg>
+          </div>
+          <h2>Your library is empty</h2>
+          <p>Finished downloads show up here automatically.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>Download</span>
+      </button>
+      <button class="tab" data-tab="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Library <span class="tab-count" id="tabCount">0</span></span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="handle"></div>
+    <h2 id="settingsTitle">Settings</h2>
+
+    <div class="setting">
+      <div class="setting-text">
+        <span>Appearance</span>
+        <small>Match, light, or dark</small>
+      </div>
+      <div class="segmented small" id="themeSeg">
+        <button type="button" data-theme="system" class="active">System</button>
+        <button type="button" data-theme="light">Light</button>
+        <button type="button" data-theme="dark">Dark</button>
+      </div>
+    </div>
+
+    <div class="setting">
+      <div class="setting-text"><span>Downloads folder</span></div>
+      <div class="mono" id="dlPath">—</div>
+    </div>
+
+    <div class="setting">
+      <div class="setting-text"><span>yt-dlp</span></div>
+      <div class="mono" id="ytVer">—</div>
+    </div>
+
+    <div class="setting">
+      <div class="setting-text"><span>FFmpeg</span></div>
+      <div class="mono small" id="ffVer">—</div>
+    </div>
+
+    <div class="setting danger-row">
+      <div class="setting-text">
+        <span>Clear history</span>
+        <small>Remove saved downloads and records</small>
+      </div>
+      <button class="btn danger tiny" id="clearHistory">Clear</button>
+    </div>
+
+    <p class="sheet-note">ReelFetch 1.0 · runs locally on this device</p>
+  </section>
+
+  <div class="player-modal hidden" id="playerModal">
+    <button class="player-close" id="playerClose" aria-label="Close">×</button>
+    <video id="playerVideo" controls playsinline></video>
+    <audio id="playerAudio" controls></audio>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

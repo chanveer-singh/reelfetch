@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+downloads/
+.pytest_cache/
+server.log
+_test/
+_test2/
+*.tmp
+.DS_Store
+nul
